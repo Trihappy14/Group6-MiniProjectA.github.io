@@ -71,26 +71,26 @@ window.SITE_CONFIG = {
 
     backgroundTitle: "Background",
     backgroundBullets: [
-			"Bayview Avenue and Finch Avenue East is a major intersection in North York, Toronto.",
-			"Both roads carry major-road traffic and connect to nearby local streets.",
-			"Connected and autonomous vehicles (CAVs) may change how traffic flows at intersections.",
-			"SUMO simulation can test traffic changes without disrupting real roads."
+      "Bayview Avenue and Finch Avenue East is a major intersection in North York, Toronto, near Ruddington Drive, Estelle Avenue, Tollerton Avenue, and Heathview Avenue.",
+      "Both roads carry major-road traffic, so signal timing has to share green time between competing movements.",
+      "Connected and autonomous vehicles (CAVs) can follow with shorter gaps and stronger braking, which may change how traffic flows.",
+      "SUMO microsimulation can test these changes on a digital road network without disrupting real roads."
     ],
 
     problemTitle: "Problem Statement",
     problemBullets: [
-			"The intersection lacks a digital roadway model.",
-			"No human-driven (HDV) traffic baseline exists for comparison.",
-			"The impact of CAVs on traffic flow is uncertain.",
-			"Interventions need evidence before they can be justified."
+      "The intersection needs a coherent digital road network and a transparent 100% HDV traffic baseline.",
+      "The effect of replacing HDVs with CAVs on edge E66's speed–density relationship is uncertain.",
+      "Edge E66 shows persistent congestion in the baseline, with most intervals between 27 and 61 veh/km.",
+      "A signal timing change needs before-and-after evidence before it can be justified."
     ],
 
     objectivesTitle: "Project Objectives",
     objectivesBullets: [
-			"Select the Bayview Avenue and Finch Avenue East intersection as the study area.",
-			"Build the SUMO road network and a 100% HDV traffic baseline.",
-			"Compare speed–density on edge E66 for 100% CAV versus 100% HDV.",
-			"Implement and evaluate a signal timing intervention on edge E66."
+      "Develop the SUMO road network and traffic model for the intersection and characterize the 100% HDV baseline.",
+      "Compare edge E66's speed–density relationship in the 100% CAV scenario versus the 100% HDV baseline.",
+      "Select, implement, and evaluate one intervention using before-and-after speed–density results on edge E66.",
+      "Present the project's methods and findings through a web showcase."
     ]
   },
 
@@ -99,22 +99,22 @@ window.SITE_CONFIG = {
     steps: [
       {
         title: "Step 1: Study Area Selection (GIS Map)",
-				text: "Select the Bayview and Finch intersection and map its surrounding roads.",
+        text: "Select the Bayview and Finch intersection and map its surrounding major and local roads.",
         image: "assets/img/image2.jpg"
       },
       {
-				title: "Step 2: HDV Baseline Scenario (SUMO)",
-				text: "Build the road network and run a 100% HDV traffic baseline.",
+        title: "Step 2: HDV Baseline Scenario (SUMO)",
+        text: "Build the road network in NetEdit and run a 100% HDV traffic baseline.",
         image: "assets/img/image3.jpg"
       },
       {
-				title: "Step 3: 100% CAV Scenario (SUMO)",
-				text: "Replace all HDVs with CAVs and compare speed–density on edge E66.",
+        title: "Step 3: 100% CAV Scenario (SUMO)",
+        text: "Replace all HDVs with CAVs and compare speed–density on edge E66.",
         image: "assets/img/image4.jpg"
       },
       {
-				title: "Step 4: Signal Timing Intervention (SUMO)",
-				text: "Extend the E66 green phase from 27 s to 30 s and compare results.",
+        title: "Step 4: Signal Timing Intervention (SUMO)",
+        text: "Extend the green phase serving E66 from 27 s to 30 s and compare results.",
         image: "assets/img/image5.jpg"
       }
     ]
@@ -126,18 +126,18 @@ window.SITE_CONFIG = {
       {
         title: "Module 1: Study Area Selection (GIS Map)",
         bullets: [
-				  { text: "Select the Bayview Avenue and Finch Avenue East intersection in North York, Toronto." },
-          { text: "Use a GIS map to identify nearby local roads such as Ruddington Drive and Estelle Avenue." },
-          { text: "Choose edge E66 on Finch Avenue East as the road segment to analyze." }
+          { text: "Select the Bayview Avenue and Finch Avenue East intersection in North York, Toronto (about 43.781°N, 79.386°W)." },
+          { text: "Use a GIS map to identify nearby local roads such as Ruddington Drive, Estelle Avenue, Tollerton Avenue, and Heathview Avenue." },
+          { text: "Choose edge E66 on Finch Avenue East, an upstream major-road approach, as the road segment to analyze." }
         ],
         image: "assets/img/image2.jpg"
       },
       {
         title: "Module 2: HDV Baseline Scenario (SUMO)",
         bullets: [
-          { text: "Trace major and local roads in NetEdit with lanes, turns, and junction connections." },
-          { text: "Add traffic demand, routes, and signal phases at the main intersection." },
-          { text: "Run a 100% HDV baseline and record speed–density on edge E66." }
+          { text: "Trace major and local roads in NetEdit with lanes, turning lanes, and junction connections, fixing turnaround areas and middle turning lanes." },
+          { text: "Add traffic demand, routes, signal phases, and speed limits at the main intersection." },
+          { text: "Run a 100% HDV baseline (minGap 2.5 m, headway 1.0 s, accel 2.6 m/s², decel 4.5 m/s²) and record speed–density on edge E66." }
         ],
         image: "assets/img/image3.jpg"
       },
@@ -145,7 +145,7 @@ window.SITE_CONFIG = {
         title: "Module 3: 100% CAV Scenario (SUMO)",
         bullets: [
           { text: "Replace the HDV vehicle type with a CAV type at a 100% share." },
-          { text: "Give CAVs a shorter gap (1.5 m), shorter headway (0.6 s), and stronger acceleration and braking." },
+          { text: "Give CAVs a shorter gap (1.5 m), shorter headway (0.6 s), and stronger acceleration (2.9 m/s²) and braking (7.5 m/s²)." },
           { text: "Keep the network, demand, routes, and signals the same, and record speed–density on edge E66." }
         ],
         image: "assets/img/image4.jpg"
@@ -153,42 +153,44 @@ window.SITE_CONFIG = {
       {
         title: "Module 4: Signal Timing Intervention (SUMO)",
         bullets: [
-				  { text: "Diagnose persistent congestion on edge E66 in the HDV baseline." },
-          { text: "Increase the green time of the phase serving E66 from 27 s to 30 s." },
-          { text: "Keep all other settings unchanged and compare before-and-after speed–density." }
+          { text: "Diagnose persistent congestion on edge E66 in the HDV baseline, where many intervals exceed the critical density of 41.5 veh/km." },
+          { text: "Increase the green time of the phase serving E66 from 27 s to 30 s, a low-cost change that needs no construction." },
+          { text: "Keep all other phases, demand, routes, and the 100% HDV fleet unchanged and compare before-and-after speed–density." }
         ],
         image: "assets/img/image5.jpg"
       }
     ]
   },
 
-	results: {
-			title: "Results & Potential Improvements",
-			subtitle:
-				"Speed–density results on edge E66 for the Base Scenario (100% HDV) and Scenario 1 (100% CAV), fitted with the Greenshields model. Results are for educational purposes only.",
+  results: {
+    title: "Results & Potential Improvements",
+    subtitle:
+      "Speed–density results on edge E66 for the Base Scenario (100% HDV) and Scenario 1 (100% CAV), fitted with the Greenshields model v = vf(1 − k/kj). Results are for educational purposes only.",
 
-			charts: {
-				left: {
-					title: "Base Scenario — 100% HDV: Speed vs. Density on Edge E66",
-					src: "assets/img/image6.jpg",
-					alt: "Base scenario speed–density plot with Greenshields fit for 100% HDV on edge E66"
-				},
-				right: {
-					title: "Scenario 1 — 100% CAV: Speed vs. Density on Edge E66",
-					src: "assets/img/image7.jpg",
-					alt: "Scenario 1 speed–density plot with Greenshields fit for 100% CAV on edge E66"
-				}
-			},
+    charts: {
+      left: {
+        title: "Base Scenario — 100% HDV: Speed vs. Density on Edge E66",
+        src: "assets/img/image6.jpg",
+        alt: "Base scenario speed–density plot with Greenshields fit for 100% HDV on edge E66"
+      },
+      right: {
+        title: "Scenario 1 — 100% CAV: Speed vs. Density on Edge E66",
+        src: "assets/img/image7.jpg",
+        alt: "Scenario 1 speed–density plot with Greenshields fit for 100% CAV on edge E66"
+      }
+    },
 
-			discussionTitle: "Discussion",
-			discussionBullets: [
-				"The Base Scenario (100% HDV) fit gives a free-flow speed of 8.0 m/s, jam density of 83 veh/km, and R² = 0.904.",
-				"Scenario 1 (100% CAV) gives a lower free-flow speed of 7.4 m/s, higher jam density of 92 veh/km, and R² = 0.914.",
-				"At 20 veh/km, HDV is slightly faster (6.07 vs 5.79 m/s); at 50 veh/km, CAV is slightly faster (3.38 vs 3.18 m/s).",
-				"CAV benefits appear only at higher densities, not across all traffic conditions.",
-				"Results come from one run per scenario, so repeated runs and field calibration are needed to confirm them."
-			]
-		},
+    discussionTitle: "Discussion",
+    discussionBullets: [
+      "Base Scenario (100% HDV): free-flow speed 8.0 m/s, jam density 83 veh/km, R² = 0.904, from 37 observations.",
+      "Scenario 1 (100% CAV): lower free-flow speed of 7.4 m/s, higher jam density of 92 veh/km, R² = 0.914.",
+      "At 20 veh/km HDV is slightly faster (6.07 vs 5.79 m/s); at 50 veh/km CAV is slightly faster (3.38 vs 3.18 m/s), so CAV benefits appear only at higher densities.",
+      "Intervention (27 s → 30 s green): free-flow speed rose from 8 to 10 m/s, jam density fell to 74 veh/km, and fitted capacity rose about 11% (598 to 666 veh/h).",
+      "However, most observations stayed at 2.5–5.5 m/s, R² fell to 0.748, and one high-speed point drove the fit, so the improvement is not confirmed.",
+      "Limitations: one run per scenario, no field calibration, and jam densities are extrapolated beyond the observed data.",
+      "Improvement: repeat runs with several green extensions and measure queue length, delay, and throughput before recommending the change."
+    ]
+  },
 
   team: {
     title: "Team & Acknowledgments",
@@ -206,6 +208,7 @@ window.SITE_CONFIG = {
       "Institution: McMaster University, W Booth School of Engineering Practice and Technology",
       "Instructor: Ahmad Mohammadi",
       "Tools: SUMO and NetEdit (Eclipse SUMO), GIS map for study-area selection",
+      "Sources: López et al. (2018) on SUMO; FHWA (2008) Traffic Signal Timing Manual; Eclipse SUMO edge-based output documentation",
       "Results are from SUMO simulation only and are not field-calibrated"
     ],
 
