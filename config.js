@@ -198,9 +198,9 @@ window.SITE_CONFIG = {
       "This section clarifies academic context, roles, tools, and sources. Clear attribution improves credibility and shows ethical data handling.",
 
     members: [
-      { name: "Kevin Nguyen", role: "ROLE TO BE ADDED" },
-      { name: "Tri Pham", role: "ROLE TO BE ADDED" },
-      { name: "Aaron Sohail", role: "ROLE TO BE ADDED" }
+      { name: "Kevin Nguyen", role: "Study Area Selection (GIS Map, Edge E66) + HDV Baseline Simulation + Results Analysis (Greenshields Fits) + Report Writing + SUMO Video Recording and Editing" },
+      { name: "Tri Pham", role: "SUMO Road Network Development (NetEdit) + Traffic Demand and Signal Configuration + 100% CAV Scenario Setup and Simulation + Report Writing + Website Development and Publishing" },
+      { name: "Aaron Sohail", role: "SUMO Road Network Development (NetEdit) + Traffic Demand and Signal Configuration + Signal Timing Intervention Design and Implementation + Report Writing + SUMO Video Recording and Editing" }
     ],
 
     acknowledgments: [
