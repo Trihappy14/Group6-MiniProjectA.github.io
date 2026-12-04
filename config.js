@@ -4,7 +4,7 @@ window.SITE_CONFIG = {
   homeUrl: "https://roadwayvr.com",
 
   hero: {
-    profileImage: "assets/img/image1.jpg",
+    profileImage: "assets/img/image1.jpg?v=3",
 
     // NEW: course code tag shown above the course project pill
     courseTag: "SMRTTECH 4SC3",
